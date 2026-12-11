@@ -1,0 +1,18 @@
+name: Calculator Build
+
+on:
+  push:
+    branches:
+      - feature/calculator-core
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run Build Script
+        shell: powershell
+        run: .\build.ps1

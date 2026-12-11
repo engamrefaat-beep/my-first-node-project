@@ -18,6 +18,12 @@ buttons.forEach(button => {
             try {
                 const expression = display.value;
 
+                if (!expression.trim()) 
+                    {
+                   display.value = "0";
+                    return;
+                    }
+
                 if (!/^[0-9+\-*/%. ]+$/.test(expression)) {
                     throw new Error("Invalid");
                 }

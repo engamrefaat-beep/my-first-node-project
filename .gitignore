@@ -1,1 +1,5 @@
+dist/git log --oneline
+node_modules/
 dist/
+playwright-report/
+test-results/

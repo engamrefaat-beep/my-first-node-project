@@ -1,4 +1,5 @@
-name: Calculator Build
+
+name: Calculator Build and Test
 
 on:
   push:
@@ -6,13 +7,35 @@ on:
       - feature/calculator-core
 
 jobs:
-  build:
+  build-and-test:
     runs-on: windows-latest
 
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Run Build Script
         shell: powershell
         run: .\build.ps1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Run Automated Tests
+        run: npx playwright test --reporter=html
+
+      - name: Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: playwright-report/
+          retention-days: 14

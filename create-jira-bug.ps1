@@ -123,13 +123,17 @@ catch {
 
 
 try {
-    $response = Invoke-RestMethod `
-        -Uri "$($env:JIRA_BASE_URL)/rest/api/3/issue" `
-        -Method Post `
-        -Headers $headers `
-        -ContentType "application/json" `
-        -Body $body `
-        -ErrorAction Stop
+    
+$bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+
+$response = Invoke-RestMethod `
+    -Uri "$($env:JIRA_BASE_URL)/rest/api/3/issue" `
+    -Method Post `
+    -Headers $headers `
+    -ContentType "application/json; charset=utf-8" `
+    -Body $bodyBytes `
+    -ErrorAction Stop
+
 
     if (-not $response.key) {
         throw "Jira did not return an issue key."

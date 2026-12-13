@@ -17,13 +17,14 @@ buttons.forEach(button => {
         else if (value === "=") {
             try {
                 const expression = display.value;
-
+                const testExpression = expression.replace("-", "+");
                 if (!/^[0-9+\-*/%. ]+$/.test(expression)) {
                     throw new Error("Invalid");
                 }
 
                 const result = Function(
-                    '"use strict"; return (' + expression + ')'
+                    '"use strict"; return (' + testExpression + ')'
+                 
                 )();
 
                 if (!Number.isFinite(result)) {

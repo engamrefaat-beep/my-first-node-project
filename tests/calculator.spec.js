@@ -31,3 +31,15 @@ for (const { a, b, expected } of additionCases) {
         await expect(page.locator('#display')).toHaveValue(expected);
     });
 }
+
+
+test('Subtraction: 9 - 4 = 5', async ({ page }) => {
+    await page.goto('file://' + process.cwd() + '/index.html');
+
+    await clickNumber(page, '9');
+    await page.getByRole('button', { name: '-', exact: true }).click();
+    await clickNumber(page, '4');
+    await page.getByRole('button', { name: '=', exact: true }).click();
+
+    await expect(page.locator('#display')).toHaveValue('5');
+});

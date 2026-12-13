@@ -108,7 +108,19 @@ if ($env:JIRA_DRY_RUN -eq "true") {
     exit 0
 }
 
-$body = $payload | ConvertTo-Json -Depth 20
+
+$body = ConvertTo-Json -InputObject $payload -Depth 20 -Compress
+
+Write-Host "Validating Jira JSON payload..."
+
+try {
+    $null = $body | ConvertFrom-Json -ErrorAction Stop
+    Write-Host "JSON validation passed."
+}
+catch {
+    throw "Invalid JSON payload: $($_.Exception.Message)"
+}
+
 
 try {
     $response = Invoke-RestMethod `

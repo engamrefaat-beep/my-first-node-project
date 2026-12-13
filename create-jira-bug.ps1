@@ -126,24 +126,26 @@ try {
     Write-Host "Jira Bug created successfully: $($response.key)"
 }
 
+
 catch {
-    Write-Host "Jira API Error Details:"
+    Write-Host "===== JIRA ERROR DIAGNOSTICS ====="
 
-    $response = $_.Exception.Response
+    Write-Host "Exception:"
+    Write-Host $_.Exception.Message
 
-    if ($response) {
-        $reader = [System.IO.StreamReader]::new(
-            $response.GetResponseStream()
-        )
+    Write-Host "Error Details:"
+    Write-Host $_.ErrorDetails.Message
 
-        $errorBody = $reader.ReadToEnd()
-        $reader.Close()
+    if ($_.Exception.Response) {
+        Write-Host "HTTP Status:"
+        Write-Host ([int]$_.Exception.Response.StatusCode)
 
-        Write-Host $errorBody
+        Write-Host "Response Headers:"
+        Write-Host $_.Exception.Response.Headers
     }
-    else {
-        Write-Host $_.Exception.Message
-    }
+
+    Write-Host "Full Error:"
+    $_ | Format-List * -Force | Out-String | Write-Host
 
     exit 1
 }

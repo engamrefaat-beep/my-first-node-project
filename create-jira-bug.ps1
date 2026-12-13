@@ -125,7 +125,25 @@ try {
 
     Write-Host "Jira Bug created successfully: $($response.key)"
 }
+
 catch {
-    Write-Error "Failed to create Jira Bug: $($_.Exception.Message)"
+    Write-Host "Jira API Error Details:"
+
+    $response = $_.Exception.Response
+
+    if ($response) {
+        $reader = [System.IO.StreamReader]::new(
+            $response.GetResponseStream()
+        )
+
+        $errorBody = $reader.ReadToEnd()
+        $reader.Close()
+
+        Write-Host $errorBody
+    }
+    else {
+        Write-Host $_.Exception.Message
+    }
+
     exit 1
 }
